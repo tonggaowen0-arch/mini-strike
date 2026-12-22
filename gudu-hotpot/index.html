@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#86282b">
+  <title>咕嘟火锅铺 · 夜市配菜挑战</title>
+  <meta name="description" content="在灯火通明的夜市开一间小小火锅铺。看订单、夹食材、翻盘找菜，挑战三十关。">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="art"></defs></svg>
+  <main id="game">
+    <div id="scene" aria-hidden="true">
+      <div class="sky"></div><div class="counter"></div>
+      <div class="awning"></div>
+      <svg class="lamp left"><use href="#art-lamp"/></svg><svg class="lamp right"><use href="#art-lamp"/></svg>
+      <div class="sticks"><i></i><i></i><i></i><i></i><i></i><i></i><b>福</b></div>
+      <div class="saucer"></div><div class="saucer small"></div>
+      <div class="cloth"><i></i><i></i></div>
+    </div>
+    <header>
+      <h1><svg><use href="#art-logo"/></svg><span>咕嘟<span>火锅</span>铺</span></h1>
+      <div class="status">
+        <button id="level" class="pill" aria-label="选择关卡"><svg><use href="#art-star"/></svg><span></span><i></i></button>
+        <div class="pill progress" aria-label="出餐进度"><svg><use href="#art-order"/></svg><strong id="count"></strong><div><b id="bar"></b></div></div>
+      </div>
+      <nav>
+        <button id="sound" class="circle" aria-label="关闭音效"></button>
+        <button id="help" class="circle" aria-label="玩法说明"><svg><use href="#art-help"/></svg></button>
+        <button id="pause" class="circle" aria-label="暂停"><svg><use href="#art-pause"/></svg></button>
+      </nav>
+    </header>
+    <section id="guests" aria-label="客人订单"></section>
+    <div class="guide">
+      <div id="tip" role="status" aria-live="polite"></div>
+      <button id="peek"><svg><use href="#art-eye"/></svg>看下层</button>
+    </div>
+    <section id="board" aria-label="食材盘"></section>
+    <footer>
+      <section id="tray" aria-label="暂存盘">
+        <h2>暂存盘</h2>
+        <div id="slots"></div>
+      </section>
+      <div class="tools">
+        <button id="undo"><svg><use href="#art-back"/></svg>撤回<b></b></button>
+        <button id="shuffle"><svg><use href="#art-mix"/></svg>洗牌<b></b></button>
+        <button id="expand"><svg><use href="#art-add"/></svg>加格<b></b></button>
+      </div>
+    </footer>
+  </main>
+  <dialog id="modal" aria-labelledby="heading"></dialog>
+  <div id="effects" aria-hidden="true"></div>
+  <script src="./meat.js"></script>
+  <script src="./veg.js"></script>
+  <script src="./illustrations.js"></script>
+  <script src="./kitchen.js"></script>
+  <script src="./levels.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>
