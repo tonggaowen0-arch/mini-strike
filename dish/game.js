@@ -48,7 +48,7 @@ function start(){
   pots:[0,1,2,3].map(k=>({locked:k>=c.pots,type:null,got:0,busy:false})),tools:{unlock:2,clear:1,shuffle:1,finish:1},over:false};
  for(let k=0;k<c.spots&&S.queue.length;k++){S.table[k]=S.queue.shift();mkPlate(k,false);}
  S.pots.forEach((p,k)=>{if(!p.locked)newOrder(k)});
- hide();render();
+ hide();render();relayout();
 }
 function vis(t){let n=0;S.table.forEach(p=>p&&p.items.forEach(x=>{if(x===t)n++}));return n}
 function newOrder(k){
