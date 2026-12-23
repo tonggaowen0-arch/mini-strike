@@ -1,9 +1,9 @@
-const TYPES=['🥦','🦀','🍗','🍆','🥟','🥓','🍤','🌽','🍄','🐟','🥩','🥬'];
+const TYPES=Object.keys(ART);
 const $=id=>document.getElementById(id);
 const rnd=n=>Math.floor(Math.random()*n);
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const SPOTS=[[.2,0],[.5,0],[.8,0],[.35,1],[.65,1],[.2,2],[.5,2],[.8,2],[.35,3],[.65,3]];
-const OFF={1:[[0,0]],2:[[-.18,0],[.18,0]],3:[[-.18,-.13],[.18,-.13],[0,.18]],4:[[-.18,-.16],[.18,-.16],[-.18,.17],[.18,.17]]};
+const OFF={1:[[0,0]],2:[[-.17,0],[.17,.02]],3:[[-.17,-.12],[.17,-.13],[0,.16]],4:[[-.16,-.15],[.17,-.15],[-.16,.16],[.17,.15]]};
 const TOOLS=[['unlock','🍽️','解锁空位'],['clear','🧹','清空空位'],['shuffle','🔄','重新随机'],['finish','🥄','完成订单']];
 let level=+localStorage.getItem('dm_level')||1,S;
 
@@ -27,8 +27,8 @@ function drawPlate(si){
  const el=p.el,ps=parseFloat(el.style.width),o=OFF[p.items.length]||[];
  el.innerHTML='';
  p.items.forEach((t,i)=>{
-  const s=document.createElement('span');s.className='it';s.textContent=t;
-  s.style.fontSize=ps*.3+'px';s.style.left=(50+o[i][0]*100)+'%';s.style.top=(50+o[i][1]*100)+'%';
+  const s=document.createElement('span');s.className='it';s.innerHTML=svg(t);
+  s.style.width=s.style.height=ps*(p.items.length>2?.4:.46)+'px';s.style.left=(50+o[i][0]*100)+'%';s.style.top=(50+o[i][1]*100)+'%';
   s.onclick=e=>{e.stopPropagation();tap(si,i,s)};el.appendChild(s);
  });
 }
@@ -150,9 +150,9 @@ function render(){
  const pct=Math.min(100,Math.floor((S.served+S.pots.reduce((a,p)=>a+p.got,0))/S.total*100));
  $('pf').style.width=pct+'%';$('pt').textContent=pct+'%';
  $('pots').innerHTML=S.pots.map((p,k)=>p.locked
-  ?`<div class="pot lock"><div class="pan">🔒<span>第${k===2?3:6}关</span></div></div>`
-  :`<div class="pot${k%2?'':' red'}">${p.type?`<div class="ord">${p.type}<b>×3</b></div>`:''}<div class="pan">${p.type?p.type.repeat(p.got):''}</div></div>`).join('');
- $('slots').innerHTML=S.slots.map((x,j)=>j<S.open?`<div class="slot">${x||''}</div>`:`<div class="slot lock">🔒</div>`).join('');
+  ?`<div class="pot lock">${POT('',1)}<div class="lk">🔒 第${k===2?3:6}关</div></div>`
+  :`<div class="pot">${p.type?`<div class="ord"><i>${svg(p.type)}</i><b>×3</b></div>`:''}${POT(k%2?'gSoupW':'gSoupR')}<div class="pin">${p.type?svg(p.type).repeat(p.got):''}</div></div>`).join('');
+ $('slots').innerHTML=S.slots.map((x,j)=>j<S.open?`<div class="slot">${x?svg(x):''}</div>`:`<div class="slot lock">🔒</div>`).join('');
  $('disp').textContent=`出餐口 · 还有 ${S.queue.length} 盘`;
  $('tools').innerHTML=TOOLS.map(([k,ic,nm])=>`<div class="tool${S.tools[k]?'':' off'}" data-k="${k}"><div class="ic">${ic}</div>${nm}<i>${S.tools[k]}</i></div>`).join('');
 }
@@ -161,9 +161,9 @@ const slotEl=j=>document.querySelectorAll('.slot')[j];
 function flyEl(t,a,b){
  if(!a||!b)return;
  const r1=a.getBoundingClientRect(),r2=b.getBoundingClientRect(),s=document.createElement('span');
- s.className='fly';s.textContent=t;s.style.left=r1.left+r1.width/2+'px';s.style.top=r1.top+r1.height/2+'px';
- s.style.fontSize=getComputedStyle(a).fontSize;document.body.appendChild(s);
- requestAnimationFrame(()=>requestAnimationFrame(()=>{s.style.left=r2.left+r2.width/2+'px';s.style.top=r2.top+r2.height/2+'px';s.style.fontSize='22px'}));
+ s.className='fly';s.innerHTML=svg(t);s.style.width=s.style.height=Math.min(r1.width,70)+'px';s.style.left=r1.left+r1.width/2+'px';s.style.top=r1.top+r1.height/2+'px';
+ document.body.appendChild(s);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{s.style.left=r2.left+r2.width/2+'px';s.style.top=r2.top+r2.height/2+'px';s.style.width=s.style.height='28px'}));
  setTimeout(()=>s.remove(),340);
 }
 function shake(el){if(!el)return;el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
