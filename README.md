@@ -9,3 +9,15 @@
 - 电脑：WASD 移动，鼠标瞄准，左键开火，空格跳，R 换弹
 
 消灭全部敌人赢下回合，难度随回合上升。
+
+## 开发与验收
+
+仓库还包含 [出餐啦](dish/) 和 [咕嘟火锅铺](gudu-hotpot/)。这两个游戏的回归用例从项目根目录运行。先读 [项目说明](docs/PROJECT.md) 和 [上次进度](docs/STATUS.md)。
+
+```sh
+npm ci
+npx playwright install chromium
+npm test
+```
+
+[验收清单](docs/ACCEPTANCE.md) 说明了历史对照、三轮复测、公开链接核验和失败定位方法。

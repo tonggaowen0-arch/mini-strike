@@ -1,0 +1,21 @@
+{
+  "name": "mini-strike",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mobile regression checks for dish/ and gudu-hotpot/",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "npm run check:handoff && npm run test:rules && npm run test:ui",
+    "test:rules": "node gudu-hotpot/test.cjs",
+    "test:ui": "playwright test --grep-invert @history",
+    "test:history": "playwright test --grep @history",
+    "test:repeat": "playwright test --grep-invert @history --repeat-each=3",
+    "check:handoff": "node verification/handoff.cjs",
+    "test:published": "playwright test --config=playwright.pages.cjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.62.1"
+  }
+}

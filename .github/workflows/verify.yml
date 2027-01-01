@@ -1,0 +1,61 @@
+name: Mini Strike checks
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mini-strike-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  mobile:
+    name: Rules and mobile checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Check handoff and replay all 30 levels
+        run: |
+          npm run check:handoff
+          npm run test:rules
+      - name: Install locked browser test tools
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npx --no-install playwright install --with-deps --only-shell chromium
+      - name: Test current games three times without retries
+        env:
+          PW_RESULT_FOLDER: test-results/current
+        run: npm run test:repeat
+      - name: Verify historical regressions and fixes
+        env:
+          PW_RESULT_FOLDER: test-results/history
+        run: npm run test:history
+      - name: Wait for public Pages content to match the checkout
+        if: github.ref == 'refs/heads/main' && github.repository == 'tonggaowen0-arch/mini-strike'
+        run: node verification/pages.cjs
+      - name: Check public game links in clean browser contexts
+        if: github.ref == 'refs/heads/main' && github.repository == 'tonggaowen0-arch/mini-strike'
+        env:
+          PW_RESULT_FOLDER: test-results/published
+        run: npm run test:published
+      - name: Save measurements and failure diagnostics
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mobile-${{ github.run_id }}-${{ github.run_attempt }}
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7

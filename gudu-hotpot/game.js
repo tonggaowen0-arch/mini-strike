@@ -19,7 +19,7 @@
   }
 
   function fit(){
-    const w=innerWidth, h=innerHeight;
+    const {clientWidth: w, clientHeight: h} = document.documentElement;
     const mobile=w/h<.92;
     document.body.classList.toggle('mobile',mobile);
     const scale=mobile?Math.min(w/408,h/720):Math.min(w/1092,h/820);
